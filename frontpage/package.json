@@ -1,0 +1,20 @@
+{
+  "name": "frontpage",
+  "version": "0.1.0",
+  "private": true,
+  "description": "头版 FrontPage：发出去之前，先看它会变成什么新闻。",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node scripts/dev-server.mjs",
+    "static": "node scripts/make-static.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "check": "node scripts/self-check.mjs",
+    "facts": "node scripts/fetch-facts.mjs",
+    "narratives": "node scripts/generate-narratives.mjs",
+    "discover": "node scripts/discover-rules.mjs --all --count=20",
+    "voices": "node scripts/collect-voices.mjs",
+    "gripes": "node scripts/collect-gripes.mjs"
+  }
+}
