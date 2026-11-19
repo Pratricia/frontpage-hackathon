@@ -29,9 +29,9 @@ if [ -n "$PY" ]; then
     (
       sleep 1
       if command -v open >/dev/null 2>&1; then
-        open "http://127.0.0.1:$PORT"
+        open "http://127.0.0.1:$PORT/?static=1"
       elif command -v xdg-open >/dev/null 2>&1; then
-        xdg-open "http://127.0.0.1:$PORT" >/dev/null 2>&1
+        xdg-open "http://127.0.0.1:$PORT/?static=1" >/dev/null 2>&1
       fi
     ) &
   fi

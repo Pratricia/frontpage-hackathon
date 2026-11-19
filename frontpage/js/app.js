@@ -2148,6 +2148,7 @@
   function isStaticDeployment() {
     if (window.FP_STATIC_BUILD) return true;
     if (location.protocol === "file:") return true;
+    if (/[?&]static=1(?:&|$)/.test(location.search || "")) return true;
     const host = String(location.hostname || "").toLowerCase();
     /* 本地 dev-server 可以是 localhost / 127.0.0.1 / ::1；其余域名一律按公网只读处理。 */
     return !(host === "localhost" || host === "127.0.0.1" || host === "::1" || host === "[::1]");

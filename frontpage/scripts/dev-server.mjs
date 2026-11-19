@@ -40,17 +40,17 @@ function send(res, code, body, type) {
 }
 
 async function serveStatic(req, res, urlPath) {
-  const rel = decodeURIComponent(urlPath === "/" ? "/index.html" : urlPath);
+  const decoded = decodeURIComponent(urlPath === "/" ? "/index.html" : urlPath);
   /* 不把 .env / .git / .DS_Store 这类本地文件当静态资源发出去 */
-  if (rel.split("/").some((seg) => seg.startsWith("."))) return send(res, 404, "not found", "text/plain");
-  const file = path.join(ROOT, rel);
-  if (!file.startsWith(ROOT)) return send(res, 403, "forbidden", "text/plain");
+  if (decoded.split("/").some((seg) => seg.startsWith("."))) return send(res, 404, "not found", "text/plain");
+  const file = path.resolve(ROOT, decoded.replace(/^\/+/, ""));
+  if (file !== ROOT && !file.startsWith(ROOT + path.sep)) return send(res, 403, "forbidden", "text/plain");
   try {
     const s = await stat(file);
     if (!s.isFile()) throw new Error("not a file");
     const buf = await readFile(file);
     const type = MIME[path.extname(file).toLowerCase()] || "application/octet-stream";
-    if (rel.startsWith("/vendor/")) {
+    if (decoded.startsWith("/vendor/")) {
       res.writeHead(200, {
         "Content-Type": type,
         "Cache-Control": "public, max-age=31536000, immutable",
