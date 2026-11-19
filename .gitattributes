@@ -1,0 +1,20 @@
+* text=auto
+
+# Cross-device one-click launchers
+*.sh text eol=lf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.py text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+
+# Local models and language packs must stay byte-identical
+frontpage/vendor/** -text
+vendor/** -text
+*.wasm binary
+*.traineddata binary
+*.zip binary
