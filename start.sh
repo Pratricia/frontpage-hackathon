@@ -24,7 +24,7 @@ fi
 
 if [ -n "$PY" ]; then
   echo "[FrontPage] Node.js not found. Falling back to a Python static server."
-  echo "[FrontPage] Scanned-PDF OCR and rule discovery are unavailable in this mode."
+  echo "[FrontPage] Server-side OCR and rule discovery are unavailable; browser fallback still works."
   if [ "$OPEN" = "1" ]; then
     (
       sleep 1

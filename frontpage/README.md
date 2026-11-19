@@ -273,7 +273,7 @@ IN: {
 ```bash
 # Access Secret 在 https://developer.zhihu.com/profile 申请
 cd frontpage
-cp .env.example .env    # 写入 ZHIHU_ACCESS_SECRET=...（也可放在 zhihu-s3/.env，静态目录之外）
+cp .env.example ../.env    # 推荐放在静态目录之外；写入 ZHIHU_ACCESS_SECRET=...
 node scripts/fetch-facts.mjs
 ```
 

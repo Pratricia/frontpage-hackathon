@@ -41,6 +41,8 @@ function send(res, code, body, type) {
 
 async function serveStatic(req, res, urlPath) {
   const rel = decodeURIComponent(urlPath === "/" ? "/index.html" : urlPath);
+  /* 不把 .env / .git / .DS_Store 这类本地文件当静态资源发出去 */
+  if (rel.split("/").some((seg) => seg.startsWith("."))) return send(res, 404, "not found", "text/plain");
   const file = path.join(ROOT, rel);
   if (!file.startsWith(ROOT)) return send(res, 403, "forbidden", "text/plain");
   try {

@@ -171,6 +171,7 @@
       '<div class="facts">' +
       '<div class="facts-head">知乎相关讨论 · ' + list.length + ' 条' +
       '<span class="facts-src">zhihu_search</span></div>' +
+      '<p class="facts-note">外部来源标题与摘要，仅用于核对；不代表本产品引用法条或指向真实机构。</p>' +
       "<ul>" + factItemsHtml(shown) + "</ul>" +
       (rest.length
         ? '<details class="facts-more"><summary>展开另外 ' + rest.length + " 条</summary>" +
@@ -191,6 +192,7 @@
       '<div class="facts facts-country">' +
       '<div class="facts-head">这个市场的禁忌参考 · ' + list.length + ' 条' +
       '<span class="facts-src">zhihu_search</span></div>' +
+      '<p class="facts-note">外部来源标题与摘要，仅用于核对；不代表本产品引用法条或指向真实机构。</p>' +
       '<p class="facts-lead">不限某一条规则：凡是当地禁忌、失礼、容易让人不适的内容都收在这里。</p>' +
       "<ul>" + factItemsHtml(shown) + "</ul>" +
       (rest.length
@@ -510,7 +512,7 @@
         setVisionStatus(base + (firstRun ? " · 首次加载本地模型约 20–40 秒，之后会快" : ""));
       }, visionLangs());
       if (seq !== visionSeq || !state.imageUrl) return;
-      markVisionWarmed();
+      if (!res.modelError && !res.ocrError) markVisionWarmed();
 
       state.vision = {
         status: "done",
@@ -2143,11 +2145,19 @@
     );
   }
 
+  function isStaticDeployment() {
+    if (window.FP_STATIC_BUILD) return true;
+    if (location.protocol === "file:") return true;
+    const host = String(location.hostname || "").toLowerCase();
+    /* 本地 dev-server 可以是 localhost / 127.0.0.1 / ::1；其余域名一律按公网只读处理。 */
+    return !(host === "localhost" || host === "127.0.0.1" || host === "::1" || host === "[::1]");
+  }
+
   function renderRules() {
     const custom = (window.FPCustom && window.FPCustom.list()) || [];
     const autoCount = (window.FP_RULES_AUTO || []).length;
     const total = RULES.length;
-    const isStatic = !!window.FP_STATIC_BUILD || location.protocol === "file:";
+    const isStatic = isStaticDeployment();
 
     app.innerHTML =
       '<section class="screen screen-rules">' +

@@ -31,7 +31,7 @@ exit /b %EXITCODE%
 where python >nul 2>nul
 if errorlevel 1 goto :no_runtime
 echo [FrontPage] Node.js not found. Falling back to a Python static server.
-echo [FrontPage] Scanned-PDF OCR and rule discovery are unavailable in this mode.
+echo [FrontPage] Server-side scanned-PDF OCR and rule discovery are unavailable; browser fallback still works.
 cd frontpage
 if "%FP_OPEN%"=="1" start "" "http://127.0.0.1:%FP_PORT%"
 python -m http.server %FP_PORT% --bind 127.0.0.1

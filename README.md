@@ -68,7 +68,7 @@ npm run static     # 生成 frontpage/dist
 |---|---|---|
 | Cloudflare Pages | `xxx.pages.dev` | 推荐，全球 CDN、带宽免费 |
 | Netlify | `xxx.netlify.app` | 拖文件夹即可，最省事 |
-| GitHub Pages | `username.github.io/仓库名/` | 把 `dist` 内容推到仓库，开启 Pages |
+| GitHub Pages | `username.github.io/仓库名/` | 可把 `dist` 内容推到仓库，也可直接发布整个仓库后访问 `/frontpage/`（按钮会按域名自动置灰） |
 | Vercel | `xxx.vercel.app` | 也可用，国内访问偶尔不稳 |
 
 > 自定义域名才需要花钱（`.com` 约 ¥60–120/年），黑客松演示不需要。
@@ -255,6 +255,7 @@ npm run static   # 生成 frontpage/dist
 - 视觉识别 / OCR / 扫描 PDF：[`docs/视觉识别-skill.md`](docs/视觉识别-skill.md)
 - 15 国报纸版面参数：[`docs/新闻编辑部-skill.md`](docs/新闻编辑部-skill.md)
 - 决策与测试记录：[`docs/开发日志.md`](docs/开发日志.md)
+- 75 秒演示视频分镜与旁白：[`docs/演示视频脚本.md`](docs/演示视频脚本.md)
 - 贡献与新增国家门槛：[`frontpage/CONTRIBUTING.md`](frontpage/CONTRIBUTING.md)
 
 ---

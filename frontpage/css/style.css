@@ -2552,6 +2552,13 @@ mark.sev1 {
   color: #7d7466;
 }
 
+.facts-note {
+  margin: 0 0 6px;
+  font-size: 10px;
+  line-height: 1.5;
+  color: #6b6355;
+}
+
 .facts-more {
   margin-top: 2px;
 }
