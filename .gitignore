@@ -19,3 +19,7 @@ desktop.ini
 # Python cache
 __pycache__/
 *.pyc
+
+# Submission temp files
+submission/_plan.html
+submission/login-qr.*
